@@ -46,6 +46,10 @@ RETAIL_CONFIG = DomainConfig(
 
 The rest of the app will continue to work as long as your uploaded CSV files use the configured column names.
 
+# Generated architecture diagram using mermaid tool
+<img width="8192" height="6259" alt="Data-Driven Executive-2026-03-16-170524" src="https://github.com/user-attachments/assets/a8775a8f-3e35-43c3-8c59-8049e981bf7d" />
+
+
 ## Prerequisites
 
 1. Python 3.8+
