@@ -1,15 +1,15 @@
-</> YAML
 version: 1.0
 runtime: python311
 
 build:
   commands:
-    - pip install -r requirements.txt -t .
+    build:
+      - pip install -r requirements.txt
 
 run:
   runtime-version: 3.11
   command: streamlit run app.py --server.port 8080 --server.address 0.0.0.0
-  netowrk:
+  network:
     port: 8080
   env:
     - name: PYTHONUNBUFFERED
