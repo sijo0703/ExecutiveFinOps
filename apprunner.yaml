@@ -9,7 +9,7 @@ build:
 
 run:
   runtime-version: 3.11
-  command: python3 -m streamlit run app.py --server.port 8080 --server.address 0.0.0.0 --server.headless true
+  command: python3 -m streamlit run app.py
   network:
     port: 8080
   env:
