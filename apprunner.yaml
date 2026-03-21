@@ -1,0 +1,18 @@
+</> YAML
+version: 1.0
+runtime: python311
+
+build:
+  commands:
+    - pip install -r requirements.txt -t .
+
+run:
+  runtime-version: 3.11
+  command: streamlit run app.py --server.port 8080 --server.address 0.0.0.0
+  netowrk:
+    port: 8080
+  env:
+    - name: PYTHONUNBUFFERED
+      value: "1"
+    - name: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+      value: "false"
