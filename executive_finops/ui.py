@@ -11,13 +11,16 @@ from .config import DomainConfig
 
 def render_sidebar(config: DomainConfig):
     st.sidebar.header("Configuration")
-    st.sidebar.subheader("AWS Credentials (Required for AI Features)")
-    st.sidebar.write("Enter AWS credentials and Bedrock API key to enable AI features")
-    aws_access_key = st.sidebar.text_input("AWS Access Key ID", type="password", key="access_key")
-    aws_secret_key = st.sidebar.text_input("AWS Secret Access Key", type="password", key="secret_key")
-    bedrock_api_key = st.sidebar.text_input("AWS Bedrock API Key", type="password", key="bedrock_api_key")
+    st.sidebar.write(f"AWS Region: {config.aws_region}")
+    st.sidebar.success("AWS access is provided by the App Runner instance role. No credentials needed here.")
+    #st.sidebar.subheader("AWS Credentials (Required for AI Features)")
+    #st.sidebar.write("Enter AWS credentials and Bedrock API key to enable AI features")
+    #aws_access_key = st.sidebar.text_input("AWS Access Key ID", type="password", key="access_key")
+    #aws_secret_key = st.sidebar.text_input("AWS Secret Access Key", type="password", key="secret_key")
+    #bedrock_api_key = st.sidebar.text_input("AWS Bedrock API Key", type="password", key="bedrock_api_key")
 
-    return aws_access_key, aws_secret_key, bedrock_api_key
+    #return aws_access_key, aws_secret_key, bedrock_api_key
+    return None, None, None  # Credentials are not needed for this demo since we're using the instance role
 
 
 def render_file_uploads(config: DomainConfig):

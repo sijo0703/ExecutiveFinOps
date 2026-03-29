@@ -10,20 +10,25 @@ from .config import DomainConfig
 
 def invoke_bedrock(prompt: str, config: DomainConfig, access_key=None, secret_key=None, bedrock_api_key=None):
     try:
-        if bedrock_api_key:
+        '''if bedrock_api_key:
             os.environ["AWS_BEARER_TOKEN_BEDROCK"] = bedrock_api_key
 
         if not access_key or not secret_key:
             return (
                 "Please enter your AWS Access Key ID and Secret Access Key in the sidebar to use AI features. "
                 "Bedrock API key input is captured but this app currently invokes Bedrock using boto3 IAM credentials."
-            )
-
-        session = boto3.Session(
+            )'''
+        #code below assumes the app is running on an AWS instance with an appropriate IAM role for Bedrock access, so we don't require credentials to be entered in the UI for this demo
+        #Begin Sujan
+        if access_key and secret_key:
+            session = boto3.Session(
             aws_access_key_id=access_key,
             aws_secret_access_key=secret_key,
             region_name=config.aws_region,
         )
+        else:
+            session = boto3.Session(region_name=config.aws_region)
+        #End Sujan
         client = session.client("bedrock-runtime", region_name=config.aws_region)
 
         body = json.dumps(
